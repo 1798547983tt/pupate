@@ -81,7 +81,7 @@ export function eclose(): void {
 
   // Make pageEntry objects from the text files in the entries directory
   let pageEntries: Entry[] = []
-  for (const filepath of fs.readdirSync('./larva/entries').filter(isTxt)) {
+  for (const filepath of fs.readdirSync('./larva/entries').filter(isTxt).filter(isVisible)) {
     pageEntries.push(makeEntry(`./larva/entries/${filepath}`))
   }
 
@@ -104,6 +104,10 @@ export function eclose(): void {
 
 function isTxt(filepath: string): boolean {
   return filepath.endsWith('.txt')
+}
+
+function isVisible(filepath: string): boolean {
+  return !filepath.startsWith('.')
 }
 
 // Clear a directory of all files and folders, and move everything into a hidden

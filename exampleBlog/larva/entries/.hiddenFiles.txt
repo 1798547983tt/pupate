@@ -1,0 +1,4 @@
+Hidden files
+2026/11/23
+
+Hidden files (with a "." at the start of their filename) in the entries folder won't be turned into entries. This can be useful for temporarily deactivating a page you don't want to delete, or working on a draft.
